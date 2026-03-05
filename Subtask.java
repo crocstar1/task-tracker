@@ -1,0 +1,28 @@
+public class Subtask extends Task {
+    private int epicId;
+
+    public Subtask(String name, String description, int epicId) {
+        super(name, description, Status.NEW);
+        this.epicId = epicId;
+    }
+
+    public Subtask(int id, String name, String description, Status status, int epicId) {
+        super(id, name, description, status);
+        this.epicId = epicId;
+    }
+
+    @Override
+    public String toString() {
+        return "Subtask{" +
+                "id=" + getId() +
+                ", epicId=" + getEpicId() +
+                ", name='" + getName() + '\'' +
+                ", status=" + getStatus() +
+                ", description='" + getDescription() + '\'' +
+                '}';
+    }
+
+    public int getEpicId() {
+        return epicId;
+    }
+}
