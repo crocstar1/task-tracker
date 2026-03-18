@@ -3,28 +3,28 @@ import java.util.*;
 public class InMemoryHistoryManager implements HistoryManager {
 
     private static final int MAX_SIZE_OF_HISTORY = 10;
-    private LinkedListOfHistory<Task> historyOfTasks = new LinkedListOfHistory<>();
-    private List<Task> tasksHistory = new ArrayList<>();
-    private Map<Integer, LinkedListOfHistory.Node<Task>> tasksNode = new HashMap<>();
+    private final LinkedListOfHistory<Task> history = new LinkedListOfHistory<>();
+    private final Map<Integer, LinkedListOfHistory.Node<Task>> nodesById = new HashMap<>();
 
     @Override
     public void add(Task task) {
         if (task == null) return;
 
-        LinkedListOfHistory.Node<Task> node = historyOfTasks.linkLast(task);
+        int id = task.getId();
 
-        if (tasksNode.containsKey(task.getId())) {
-            historyOfTasks.removeNode(tasksNode.get(task.getId()));
-            tasksNode.remove(task.getId());
-        } else {
-            tasksNode.put(task.getId(), node);
+        if (nodesById.get(id) != null) {
+            history.removeNode(nodesById.get(id));
+            nodesById.remove(id);
         }
 
-        if (historyOfTasks.getSize() > MAX_SIZE_OF_HISTORY) {
-            LinkedListOfHistory.Node<Task> head = historyOfTasks.getHead();
+        LinkedListOfHistory.Node<Task> node = history.linkLast(task);
+        nodesById.put(id, node);
 
-            tasksNode.remove(head.data.getId());
-            historyOfTasks.removeNode(head);
+        if (history.getSize() > MAX_SIZE_OF_HISTORY) {
+            LinkedListOfHistory.Node<Task> head = history.getHead();
+
+            nodesById.remove(head.data.getId());
+            history.removeNode(head);
 
         }
     }
@@ -32,11 +32,14 @@ public class InMemoryHistoryManager implements HistoryManager {
     @Override
     public void remove(int id) {
 
+        LinkedListOfHistory.Node<Task> node = nodesById.remove(id);
+        if (node != null) {
+            history.removeNode(node);
+        }
     }
 
     @Override
     public List<Task> getHistory() {
-        return new ArrayList<>(tasksHistory);
+        return history.getTasks();
     }
-
 }

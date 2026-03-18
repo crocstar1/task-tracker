@@ -5,11 +5,11 @@ public class Epic extends Task {
     private final ArrayList<Integer> subtasksId = new ArrayList<>();
 
     public Epic(String name, String description) {
-        super(name, description, Status.NEW);
+        super(0, name, description, Status.NEW, TypeOfTask.EPIC);
     }
 
-    public Epic(int id, String name, String description) {
-        super(id, name, description, Status.NEW);
+    public Epic(int id, String name, String description, Status status) {
+        super(id, name, description, status, TypeOfTask.EPIC);
     }
 
     @Override

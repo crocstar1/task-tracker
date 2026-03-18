@@ -2,6 +2,7 @@ public class Task {
     private String name;
     private String description;
     private Status status;
+    private final TypeOfTask type;
     private int id;
 
     @Override
@@ -18,6 +19,7 @@ public class Task {
         this.name = name;
         this.description = description;
         this.status = status;
+        this.type = TypeOfTask.TASK;
     }
 
     public Task(int id, String name, String description, Status status) { // конструктор с ID для удобства при обновлении задачи
@@ -25,7 +27,15 @@ public class Task {
         this.name = name;
         this.description = description;
         this.status = status;
+        this.type = TypeOfTask.TASK;
+    }
 
+    protected Task(int id, String name, String description, Status status, TypeOfTask type) { // для наследников
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.status = status;
+        this.type = type;
     }
 
     public void setId(int id) {
@@ -58,5 +68,9 @@ public class Task {
 
     public int getId() {
         return id;
+    }
+
+    public TypeOfTask getType() {
+        return type;
     }
 }

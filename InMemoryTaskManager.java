@@ -3,12 +3,16 @@ import java.util.HashMap;
 import java.util.List;
 
 public class InMemoryTaskManager implements TaskManager {
-    private int taskId; //  сквозная нумерация id
-    private final HistoryManager historyManager = Managers.getDefaultHistory();
+    protected int taskId; //  сквозная нумерация id
+    protected final HistoryManager historyManager;
 
-    private final HashMap<Integer, Task> tasks = new HashMap<>();
-    private final HashMap<Integer, Epic> epics = new HashMap<>();
-    private final HashMap<Integer, Subtask> subtasks = new HashMap<>();
+    protected final HashMap<Integer, Task> tasks = new HashMap<>();
+    protected final HashMap<Integer, Epic> epics = new HashMap<>();
+    protected final HashMap<Integer, Subtask> subtasks = new HashMap<>();
+
+    public InMemoryTaskManager(HistoryManager historyManager) {
+        this.historyManager = historyManager;
+    }
 
     @Override
     public void createTask(Task task) {
@@ -256,8 +260,8 @@ public class InMemoryTaskManager implements TaskManager {
             epic.setStatus(Status.DONE);
         } else {
             epic.setStatus(Status.IN_PROGRESS); // это критично, если 1 new и 1 done,
-                                                // то epic должен стать In progress.
-                                                // В моем старом варианте он не зашел бы ни в один if и оставил старый статус
+            // то epic должен стать In progress.
+            // В моем старом варианте он не зашел бы ни в один if и оставил старый статус
 
         }
     }

@@ -1,4 +1,5 @@
-
+import java.util.ArrayList;
+import java.util.List;
 
 public class LinkedListOfHistory<T> {
     private Node<T> head;
@@ -59,5 +60,18 @@ public class LinkedListOfHistory<T> {
 
     public Node<T> getHead() {
         return head;
+    }
+
+    public List<T> getTasks() {
+
+        List<T> history = new ArrayList<>();
+
+        Node<T> currentNode = head;
+
+        while (currentNode != null) {
+            history.add(currentNode.data);
+            currentNode = currentNode.next;
+        }
+        return history;
     }
 }
