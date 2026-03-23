@@ -163,17 +163,30 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public void clearTasks() {
+        for (Integer n : tasks.keySet()) {
+            historyManager.remove(n);
+        }
         tasks.clear();
     }
 
     @Override
     public void clearEpics() {
+        for (Integer n : epics.keySet()) {
+            historyManager.remove(n);
+        }
+        for (Integer n : subtasks.keySet()) {
+            historyManager.remove(n);
+        }
         epics.clear();
         subtasks.clear();
     }
 
     @Override
     public void clearSubtasks() {
+        for (Integer n : subtasks.keySet()) {
+            historyManager.remove(n);
+        }
+
         subtasks.clear();
         for (Epic epic : epics.values()) {
             epic.clearSubtasksIds();
@@ -188,6 +201,7 @@ public class InMemoryTaskManager implements TaskManager {
             System.out.println("Ошибка! Задачи с ID " + id + " не существует!");
         } else {
             tasks.remove(id);
+            historyManager.remove(id);
         }
     }
 
@@ -200,8 +214,10 @@ public class InMemoryTaskManager implements TaskManager {
         } else {
             for (Integer subtask : epic.getSubtasksIds()) {
                 subtasks.remove(subtask);
+                historyManager.remove(subtask);
             }
             epics.remove(id);
+            historyManager.remove(id);
         }
     }
 
@@ -223,6 +239,7 @@ public class InMemoryTaskManager implements TaskManager {
         }
 
         subtasks.remove(id);
+        historyManager.remove(id);
     }
 
     @Override
@@ -242,7 +259,9 @@ public class InMemoryTaskManager implements TaskManager {
         int countDone = 0;
 
         for (Integer id : epic.getSubtasksIds()) {
-            Status subtaskStatus = subtasks.get(id).getStatus();
+            Subtask subtask = subtasks.get(id);
+            if (subtask == null) continue; // на случай, если она есть в списке у ЭПИКА как то осталасть после удаления
+            Status subtaskStatus = subtask.getStatus();
 
             if (subtaskStatus == Status.IN_PROGRESS) {
                 epic.setStatus(Status.IN_PROGRESS);

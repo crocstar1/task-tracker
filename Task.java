@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Task {
     private String name;
     private String description;
@@ -36,6 +38,18 @@ public class Task {
         this.description = description;
         this.status = status;
         this.type = type;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Task task = (Task) o;
+        return id == task.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 
     public void setId(int id) {

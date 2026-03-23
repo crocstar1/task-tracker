@@ -12,9 +12,18 @@ public class InMemoryHistoryManager implements HistoryManager {
 
         int id = task.getId();
 
+        /*      Так писал я изначально, тут 4 раза обращаемся к мапе, но Map.remove
+                не только удаляет запись, НО и возвращает ее значение.
         if (nodesById.get(id) != null) {
             history.removeNode(nodesById.get(id));
             nodesById.remove(id);
+        }
+         */
+
+        LinkedListOfHistory.Node<Task> oldNode = nodesById.remove(id);
+
+        if (oldNode != null) {
+            history.removeNode(oldNode);
         }
 
         LinkedListOfHistory.Node<Task> node = history.linkLast(task);
@@ -42,4 +51,5 @@ public class InMemoryHistoryManager implements HistoryManager {
     public List<Task> getHistory() {
         return history.getTasks();
     }
+
 }

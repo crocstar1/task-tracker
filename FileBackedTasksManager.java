@@ -115,17 +115,17 @@ public class FileBackedTasksManager extends InMemoryTaskManager {
                 writer.write("id,type,name,status,description,epic");
                 writer.newLine();
 
-            for (Task task : getTasks()) {
+            for (Task task : tasks.values()) {
                 writer.write(toCsvString(task));
                 writer.newLine();
             }
 
-            for (Epic epic : getEpics()) {
+            for (Epic epic : epics.values()) {
                 writer.write(toCsvString(epic));
                 writer.newLine();
             }
 
-            for (Subtask subtask : getSubtasks()) {
+            for (Subtask subtask : subtasks.values()) {
                 writer.write(toCsvString(subtask));
                 writer.newLine();
             }
